@@ -58,8 +58,8 @@ npm run dev
 
 Готовые сборки публикуются в **[GitHub Releases](https://github.com/Dedikins/Viewing_exported_Telegram_chats/releases/latest)**:
 
-- `Archive-Reader-Setup-1.9.0.exe` — установщик;
-- `Archive-Reader-Portable-1.9.0.exe` — переносимая версия;
+- `Archive-Reader-Setup-1.9.1.exe` — установщик;
+- `Archive-Reader-Portable-1.9.1.exe` — переносимая версия;
 - `SHA256SUMS.txt` — контрольные суммы.
 
 Установщик позволяет выбрать папку, создаёт ярлыки и запись в **Параметры → Приложения**. Настройки при удалении сохраняются. Переносимая версия запускается сразу и не создаёт ярлыков.
@@ -121,7 +121,7 @@ UI-тесты используют фикстуру `tests/fixtures/telegram-exp
 - `parser-worker.js` — разбор HTML в `worker_threads` Electron или Web Worker браузера.
 - `html-entities.js` — локальная таблица HTML-сущностей.
 - `i18n.js` — русская и английская локализация интерфейса.
-- `lottie.min.js` — локальный рендер `.tgs`-стикеров.
+- `lottie.js` — локальный рендер `.tgs`-стикеров.
 - `app.js`, `index.html`, `style.css` — интерфейс без UI-фреймворка и без CDN.
 - `tests/` — фикстура Telegram-экспорта, smoke-тесты парсера, Electron UI-тесты и стресс-тест.
 

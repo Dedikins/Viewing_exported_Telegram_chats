@@ -1,6 +1,6 @@
 {
   "name": "telegram-local-archive-reader",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Кроссплатформенный просмотрщик HTML-экспорта Telegram Desktop с поиском и медиатекой",
   "author": "dedikins",
   "license": "MIT",
@@ -62,7 +62,7 @@
       "parser-worker.js",
       "html-entities.js",
       "i18n.js",
-      "lottie.min.js",
+      "lottie.js",
       "main.cjs",
       "preload.cjs",
       "assets/archive-icon.png",

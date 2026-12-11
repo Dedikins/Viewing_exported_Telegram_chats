@@ -5,7 +5,7 @@
 
 ## lottie-web
 
-- Файл: `lottie.min.js`
+- Файл: `lottie.js`
 - Назначение: рендер анимированных `.tgs`-стикеров
 - Лицензия: MIT
 - Copyright (c) 2015 Bodymovin
