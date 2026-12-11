@@ -158,7 +158,16 @@ test("UI: открытие фикстуры, поиск, профиль, мед�
     assert.ok(await page.locator(".media-card").count() >= 5, "медиасетка должна показать вложения из фикстуры");
     await page.waitForSelector('img[src^="archive-thumb:"]', { timeout: 20000 });
     assert.ok(await page.locator('img[src^="archive-thumb:"]').count() >= 1, "должна использоваться сгенерированная миниатюра");
-    const thumbFiles = await fs.readdir(path.join(userData, "thumb-cache"));
+    let thumbFiles = [];
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      try {
+        thumbFiles = await fs.readdir(path.join(userData, "thumb-cache"));
+      } catch {
+        thumbFiles = [];
+      }
+      if (thumbFiles.some((name) => !name.endsWith(".tmp"))) break;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
     assert.ok(thumbFiles.some((name) => !name.endsWith(".tmp")), "сгенерированная миниатюра должна кэшироваться");
     await page.click("#closeMedia");
 
