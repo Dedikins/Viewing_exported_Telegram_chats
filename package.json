@@ -4,6 +4,14 @@
   "description": "Кроссплатформенный просмотрщик HTML-экспорта Telegram Desktop с поиском и медиатекой",
   "author": "dedikins",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dedikins/Viewing_exported_Telegram_chats.git"
+  },
+  "homepage": "https://github.com/Dedikins/Viewing_exported_Telegram_chats#readme",
+  "bugs": {
+    "url": "https://github.com/Dedikins/Viewing_exported_Telegram_chats/issues"
+  },
   "keywords": [
     "telegram",
     "archive",

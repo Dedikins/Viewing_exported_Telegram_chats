@@ -8,6 +8,7 @@
 **«Архив переписок» 1.9.0** — настольное приложение для чтения HTML-экспорта Telegram Desktop. Полностью офлайн, ничего не отправляет в сеть, исходные файлы не изменяет.
 
 Каталог проекта: корень репозитория `TelegramReader`
+GitHub: `https://github.com/Dedikins/Viewing_exported_Telegram_chats`
 Установщик: `dist/Архив переписок Setup 1.9.0.exe` (или assets GitHub Releases)
 Переносимая сборка: `dist/Архив переписок Portable 1.9.0.exe`
 Контрольные суммы: `SHA256SUMS.txt` рядом с релизными артефактами
