@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Проверка парсера архива</title>
+</head>
+<body>
+  <pre id="result">Проверяю…</pre>
+  <script>
+    "use strict";
+    const output = document.getElementById("result");
+    const worker = new Worker("../parser-worker.js");
+    const pages = ["fixtures/telegram-export/messages.html", "fixtures/telegram-export/messages2.html"];
+    const metadata = [
+      { path: "messages.html", size: 0, type: "text/html" },
+      { path: "messages2.html", size: 0, type: "text/html" },
+      { path: "files/readme.txt", size: 27, type: "text/plain" },
+      { path: "photos/thumb_1.jpg", size: 128, type: "image/jpeg" },
+      { path: "video_messages/thumb_1.jpg", size: 256, type: "image/jpeg" },
+      { path: "videos/thumb_2.jpg", size: 256, type: "image/jpeg" },
+      { path: "stickers/sticker_1.webp", size: 512, type: "image/webp" }
+    ];
+    let pageIndex = 0;
+
+    function fail(error) {
+      output.textContent = `FAIL: ${error.message || error}`;
+      worker.terminate();
+    }
+
+    worker.onerror = fail;
+    worker.onmessage = async (event) => {
+      const message = event.data || {};
+      if (message.type === "ready" || message.type === "page-ready") {
+        if (pageIndex >= pages.length) {
+          worker.postMessage({ type: "finish" });
+          return;
+        }
+        const path = pages[pageIndex++];
+        try {
+          const response = await fetch(path);
+          if (!response.ok) throw new Error(`Не удалось прочитать ${path}`);
+          const html = await response.text();
+          worker.postMessage({ type: "page", path: path.split("/").pop(), html });
+        } catch (error) {
+          fail(error);
+        }
+        return;
+      }
+      if (message.type === "error") {
+        fail(message.message);
+        return;
+      }
+      if (message.type === "result") {
+        try {
+          const chat = message.payload.chats[0];
+          const messages = chat.messages;
+          if (message.payload.chats.length !== 1 || messages.length !== 9) throw new Error("Части экспорта не объединились.");
+          if (!messages[0].text.includes("& добро пожаловать! —")) throw new Error("HTML-сущности не декодированы.");
+          if (!messages[0].links.length || messages[0].media.length !== 1 || messages[0].media[0]?.exists !== false) {
+            throw new Error("Ссылка, thumbnail или отсутствующее фото обработаны неверно.");
+          }
+          if (messages[1].media[0]?.exists !== true || !messages[1].reply || messages[1].replyToId !== "message1") {
+            throw new Error("Локальный файл или reply не найден.");
+          }
+          if (!messages[2].service || !messages[2].date) throw new Error("Сервисное сообщение или его дата не найдены.");
+          if (messages[3].sender || !messages[3].forwarded || !messages[3].text.includes("Добавил комментарий")) {
+            throw new Error("Пересылка или комментарий разобраны неверно.");
+          }
+          if (messages[4].media[0]?.round !== true || messages[4].media[0]?.duration !== "0:06") {
+            throw new Error("Видео-кружок или его длительность не распознаны.");
+          }
+          if (messages[5].media[0]?.voice !== true || messages[5].media[0]?.duration !== "0:07") {
+            throw new Error("Голосовое сообщение или его длительность не распознаны.");
+          }
+          if (messages[4].media[0]?.thumb !== "video_messages/thumb_1.jpg") {
+            throw new Error("Обложка видео-кружка не найдена.");
+          }
+          if (messages[6].reactions?.length !== 2 || messages[6].reactions[0].emoji !== "👍") {
+            throw new Error("Реакции не распознаны.");
+          }
+          if (messages[7].media[0]?.kind !== "video" || messages[7].media[0]?.round !== false || messages[7].media[0]?.thumb !== "videos/thumb_2.jpg") {
+            throw new Error("Обычное видео с обложкой не распознано.");
+          }
+          if (messages[8].media[0]?.kind !== "sticker") {
+            throw new Error("Стикер не распознан.");
+          }
+          output.textContent = "OK: worker, части HTML, медиа, обложки, стикер, голосовое и реакции.";
+          worker.terminate();
+        } catch (error) {
+          fail(error);
+        }
+      }
+    };
+
+    worker.postMessage({ type: "start", archiveName: "Тестовый экспорт", fileMetadata: metadata });
+  </script>
+</body>
+</html>

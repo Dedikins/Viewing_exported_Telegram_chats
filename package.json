@@ -1,0 +1,99 @@
+{
+  "name": "telegram-local-archive-reader",
+  "version": "1.9.0",
+  "description": "Кроссплатформенный просмотрщик HTML-экспорта Telegram Desktop с поиском и медиатекой",
+  "author": "dedikins",
+  "license": "MIT",
+  "keywords": [
+    "telegram",
+    "archive",
+    "export",
+    "viewer",
+    "electron",
+    "offline"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node --check app.js && node --check main.cjs && node --check preload.cjs && node --check parser-worker.js",
+    "test": "node tests/parser-smoke.cjs",
+    "test:ui": "node --test --test-concurrency=1 tests/ui.test.cjs",
+    "test:stress": "node tests/stress.cjs",
+    "test:all": "npm run check && npm test && npm run test:ui",
+    "build:win": "electron-builder --win nsis",
+    "build:win:portable": "electron-builder --win portable",
+    "build:mac": "electron-builder --mac dmg",
+    "build:linux": "electron-builder --linux AppImage",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.1",
+    "playwright-core": "^1.66.0"
+  },
+  "build": {
+    "appId": "local.telegram.archive.reader",
+    "productName": "Архив переписок",
+    "asar": true,
+    "asarUnpack": [
+      "parser-worker.js",
+      "html-entities.js"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "app.js",
+      "style.css",
+      "parser-worker.js",
+      "html-entities.js",
+      "i18n.js",
+      "lottie.min.js",
+      "main.cjs",
+      "preload.cjs",
+      "assets/archive-icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/archive-icon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName} Portable ${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Архив переписок",
+      "uninstallDisplayName": "Архив переписок",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/archive-icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/archive-icon.png"
+    }
+  },
+  "allowScripts": {
+    "electron@45.7.0": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "dependencies": {
+    "lottie-web": "^5.13.0"
+  }
+}

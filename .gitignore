@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Release artifacts are attached to GitHub Releases
+*.exe
+*.blockmap
+SHA256SUMS.txt
+
+# Runtime data and logs
+logs/
+*.log
+*.tmp
+test-results/
+
+# Environment and signing secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/

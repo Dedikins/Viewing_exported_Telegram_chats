@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Messages</title></head>
+<body>
+  <embed src="https://example.invalid/player">
+  <div class="page_header">
+    <div class="text bold">Проверочный чат</div>
+  </div>
+  <div class="message default clearfix" id="message1">
+    <div class="body">
+      <div class="pull_right date details" title="12.03.2024 10:15:00 UTC+03:00">10:15</div>
+      <div class="from_name">Анна</div>
+      <div class="text">Привет, &amp; добро пожаловать! &mdash; <strong>жирный текст</strong>, <a href="https://example.invalid/archive">ссылка</a>.</div>
+      <div class="media_wrap clearfix">
+        <a class="photo_wrap" href="photos/photo_1.jpg">
+          <img class="photo" src="photos/thumb_1.jpg" alt="Тестовое фото">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="message default clearfix" id="message2">
+    <div class="body">
+      <div class="pull_right date details" title="12.03.2024 10:16:00 UTC+03:00">10:16</div>
+      <div class="from_name">Борис</div>
+      <div class="reply_to"><a href="#go_to_message1">Ответ на сообщение Анны</a></div>
+      <div class="text">Отправляю документ.</div>
+      <div class="media_wrap clearfix">
+        <a class="media clearfix pull_left block_link" href="files/readme.txt">
+          <div class="body">
+            <div class="title bold">readme.txt</div>
+            <div class="status details">Файл, 27 Б</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>throw new Error("Экспортный скрипт не должен исполняться");</script>
+</body>
+</html>
