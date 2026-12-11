@@ -70,10 +70,11 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "assets/archive-icon.ico"
+      "icon": "assets/archive-icon.ico",
+      "artifactName": "Archive-Reader-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "${productName} Portable ${version}.${ext}"
+      "artifactName": "Archive-Reader-Portable-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
